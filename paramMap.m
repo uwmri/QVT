@@ -171,7 +171,7 @@ if  fileIndx > 1  %if a pre-processed case is selected
     VplanesAlly = Vel_Time_Res.VplanesAlly;
     VplanesAllz = Vel_Time_Res.VplanesAllz;
     
-    
+    set(handles.textScanID,'String', strcat(data_struct.srcdir,' -- ',SummaryName));
     set(handles.TextUpdate,'String','Loading Complete'); drawnow;
     pause(1)
     set(handles.TextUpdate,'String','Please Select Analysis Plane Location'); drawnow;

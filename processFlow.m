@@ -176,44 +176,44 @@ for ipt = 1:npts
         'waveforms, data scaled before fit,')
 end
 
-% plot coefficients vs. distance, what else?
-figure
-plot(d,xcoef(:,1),'ro-')
-legend('A_0')
-xlabel('distance (mm)')
-ylabel('coefficient')
-title('Fourier coefficient A_0')
-
-% Assume it's A_k cos(kt) + B_k sin(kt)
-% then the zeroth order is A_0 cos(0)
-
-magcoef = zeros(npts,norder);
-for k = 1:norder
-    figure
-    A = xcoef(:,2*k);
-    Bnoscale = xcoef(:,2*k+1);
-    magcoef(:,k) = sqrt(A.*A + Bnoscale.*Bnoscale);
-    plot(d,A,'ro-',d,Bnoscale,'bo-',d,magcoef(:,k),'go-')
-    legend(sprintf('$A_%d$',k),sprintf('$B_%d$',k),...
-        sprintf('$\\sqrt{A_%d^2 + B_%d^2}$',k,k),...
-        'Interpreter','latex')
-    xlabel('distance (mm)')
-    ylabel('coefficient')
-    title(sprintf('Fourier coefficients of order %d',k))
-end
-
-lnstyle = { 'ro-', 'go-', 'bo-', 'ko-' };
-figure
-for k = 2:norder
-    plot(d,magcoef(:,k)./magcoef(:,1),lnstyle{k-1},'DisplayName',...
-        sprintf('$\\sqrt{\\frac{A_%d^2 + B_%d^2}{A_1^2 + B_1^2}}$',k,k))
-    hold on
-end
-% I fixed how the legend is created but did not test it. 
-legend('Interpreter','latex')
-xlabel('distance (mm)')
-ylabel('ratio')
-title('ratio of coefficients')
+% % plot coefficients vs. distance, what else?
+% figure
+% plot(d,xcoef(:,1),'ro-')
+% legend('A_0')
+% xlabel('distance (mm)')
+% ylabel('coefficient')
+% title('Fourier coefficient A_0')
+% 
+% % Assume it's A_k cos(kt) + B_k sin(kt)
+% % then the zeroth order is A_0 cos(0)
+% 
+% magcoef = zeros(npts,norder);
+% for k = 1:norder
+%     figure
+%     A = xcoef(:,2*k);
+%     Bnoscale = xcoef(:,2*k+1);
+%     magcoef(:,k) = sqrt(A.*A + Bnoscale.*Bnoscale);
+%     plot(d,A,'ro-',d,Bnoscale,'bo-',d,magcoef(:,k),'go-')
+%     legend(sprintf('$A_%d$',k),sprintf('$B_%d$',k),...
+%         sprintf('$\\sqrt{A_%d^2 + B_%d^2}$',k,k),...
+%         'Interpreter','latex')
+%     xlabel('distance (mm)')
+%     ylabel('coefficient')
+%     title(sprintf('Fourier coefficients of order %d',k))
+% end
+% 
+% lnstyle = { 'ro-', 'go-', 'bo-', 'ko-' };
+% figure
+% for k = 2:norder
+%     plot(d,magcoef(:,k)./magcoef(:,1),lnstyle{k-1},'DisplayName',...
+%         sprintf('$\\sqrt{\\frac{A_%d^2 + B_%d^2}{A_1^2 + B_1^2}}$',k,k))
+%     hold on
+% end
+% % I fixed how the legend is created but did not test it. 
+% legend('Interpreter','latex')
+% xlabel('distance (mm)')
+% ylabel('ratio')
+% title('ratio of coefficients')
 
 hold off
 
@@ -249,17 +249,17 @@ xlabel('distance (mm)')
 ylabel('time (ms)')
 title('Time to Upslope')
 
-figure
-plot(inversepwv,swedenNoScaleChisq,'ro')
-xlabel('reciprocal pulse wave velocity (s/m)')
-ylabel('$\chi^2$','Interpreter','latex')
-title('sum of least squares for unscaled fit')
-
-figure
-plot(inversepwv,swedenScaledFitChisq,'ro')
-xlabel('reciprocal pulse wave velocity (s/m)')
-ylabel('$\chi^2$','Interpreter','latex')
-title('sum of least squares when fitting scaled waveforms')
+% figure
+% plot(inversepwv,swedenNoScaleChisq,'ro')
+% xlabel('reciprocal pulse wave velocity (s/m)')
+% ylabel('$\chi^2$','Interpreter','latex')
+% title('sum of least squares for unscaled fit')
+% 
+% figure
+% plot(inversepwv,swedenScaledFitChisq,'ro')
+% xlabel('reciprocal pulse wave velocity (s/m)')
+% ylabel('$\chi^2$','Interpreter','latex')
+% title('sum of least squares when fitting scaled waveforms')
 
 function [ tmax, ymax ] = maxFromFourierDecomp(coefvec)
 % maximum of a function A_0 + \Sigma_k (A_k cos(kt) + B_k sin(kt))
